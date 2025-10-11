@@ -1,6 +1,6 @@
 #!/bin/bash
 # Task 2: Git Version Control Demonstration
-# Author: Brown
+# Author: Omojevwe  Emmanuel
 # Description: Demonstrates initializing, committing, and pushing a project using Git.
 
 # Step 1: Initialize Git repository
