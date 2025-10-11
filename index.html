@@ -1,0 +1,158 @@
+<!-- 
+  File Name: index.html
+  Author: Brown
+  Project: IU Advanced Workbook - Task 3
+  Description: Static HTML5 webpage for a fictional online bookstore.
+  Purpose: Demonstrates use of HTML5 structural tags and attributes.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Online Bookstore - Explore our collection of Python, JavaScript, and AI books.">
+  <title>BookVerse - Online Bookstore</title>
+
+  <!-- Basic internal CSS for layout and readability -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+    }
+
+    header, footer {
+      background-color: #002147;
+      color: #fff;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    nav {
+      background-color: #004080;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: #fff;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    main {
+      padding: 20px;
+    }
+
+    section {
+      margin-bottom: 30px;
+    }
+
+    .book-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+    }
+
+    .book-item {
+      background-color: #ffffff;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      width: 280px;
+      margin: 15px;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .book-item img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    footer p {
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== HEADER SECTION ==================== -->
+  <header>
+    <h1>📚 BookVerse</h1>
+    <p>Your one-stop online bookstore for coding and AI enthusiasts</p>
+  </header>
+
+  <!-- ==================== NAVIGATION MENU ==================== -->
+  <nav>
+    <a href="#python">Python</a>
+    <a href="#javascript">JavaScript</a>
+    <a href="#ai">Artificial Intelligence</a>
+  </nav>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <section id="python">
+      <h2>Python for Beginners</h2>
+      <div class="book-list">
+        <div class="book-item">
+          <!-- Image with alt attribute for accessibility -->
+          <img src="https://m.media-amazon.com/images/I/51y1U5JPfyL._UF1000,1000_QL80_.jpg" alt="Python Programming Book Cover">
+          <h3>Python Crash Course</h3>
+          <p>A hands-on guide to programming fundamentals in Python.</p>
+          <ul>
+            <li>Author: Eric Matthes</li>
+            <li>Category: Programming</li>
+            <li>Price: $29.99</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="javascript">
+      <h2>JavaScript for Modern Web Development</h2>
+      <div class="book-list">
+        <div class="book-item">
+          <img src="https://img.perlego.com/book-covers/1681470/9789389328721_300_450.webp" alt="JavaScript Modern Web Development Book">
+          <h3>JavaScript: The Modern Web Guide</h3>
+          <p>Master client-side development and dynamic interactions using JavaScript ES6+.</p>
+          <ul>
+            <li>Author: John Resig</li>
+            <li>Category: Web Development</li>
+            <li>Price: $34.99</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai">
+      <h2>Artificial Intelligence Essentials</h2>
+      <div class="book-list">
+        <div class="book-item">
+          <img src="https://tinyurl.com/ub7ymmfw" alt="Artificial Intelligence Book Cover">
+          <h3>AI Foundations: Understanding Machine Intelligence</h3>
+          <p>Explore the principles of AI, neural networks, and data-driven applications.</p>
+          <ul>
+            <li>Author: Andrew Ng</li>
+            <li>Category: Artificial Intelligence</li>
+            <li>Price: $39.99</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER SECTION ==================== -->
+  <footer>
+    <p>&copy; 2025 BookVerse | Designed by Brown</p>
+    <p>Follow us on 
+      <a href="https://github.com/OBA012/" style="color: #FFD700;">GitHub</a> | 
+      <a href="#" style="color: #FFD700;">LinkedIn</a>
+    </p>
+  </footer>
+</body>
+</html>
