@@ -1,0 +1,197 @@
+<!-- 
+  File Name: Task4_Layout_Comparison.html
+  Author: Omojevwe  Emmanuel
+  Course: Advanced Workbook - IU International University
+  Task: 4
+  Description: Demonstrates Fixed, Fluid, Adaptive, and Responsive layout approaches in web design.
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Layout Approaches: Fixed, Fluid, Adaptive, and Responsive</title>
+
+  <style>
+    /* ================== GENERAL STYLING ================== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+    }
+
+    header {
+      background-color: #002147;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+
+    section {
+      padding: 20px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    h2 {
+      color: #004080;
+      margin-top: 0;
+    }
+
+    p {
+      max-width: 900px;
+      line-height: 1.6;
+    }
+
+    /* ================== FIXED LAYOUT ================== */
+    .fixed-layout {
+      width: 900px; /* Fixed width in pixels */
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 15px;
+      border: 2px solid #ccc;
+    }
+
+    /* ================== FLUID LAYOUT ================== */
+    .fluid-layout {
+      width: 80%; /* Adjusts width according to screen size */
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 15px;
+      border: 2px solid #7fb3d5;
+    }
+
+    /* ================== ADAPTIVE LAYOUT ================== */
+    .adaptive-layout {
+      width: 100%;
+      margin: 20px auto;
+      background-color: #fff;
+      padding: 15px;
+      border: 2px solid #f7b731;
+    }
+
+    /* Predefined width breakpoints (adaptive design) */
+    @media screen and (max-width: 1200px) {
+      .adaptive-layout {
+        width: 960px;
+      }
+    }
+
+    @media screen and (max-width: 768px) {
+      .adaptive-layout {
+        width: 720px;
+      }
+    }
+
+    @media screen and (max-width: 480px) {
+      .adaptive-layout {
+        width: 100%;
+      }
+    }
+
+    /* ================== RESPONSIVE LAYOUT ================== */
+    .responsive-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 15px;
+      background-color: #fff;
+      border: 2px solid #58d68d;
+    }
+
+    .responsive-grid div {
+      background-color: #e9f7ef;
+      border: 1px solid #58d68d;
+      text-align: center;
+      padding: 20px;
+      font-weight: 500;
+    }
+
+    /* Responsive breakpoints for grid adjustment */
+    @media screen and (max-width: 992px) {
+      .responsive-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media screen and (max-width: 600px) {
+      .responsive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    footer {
+      text-align: center;
+      background-color: #002147;
+      color: white;
+      padding: 15px;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================== HEADER SECTION ================== -->
+  <header>
+    <h1>Web Design Layout Comparison</h1>
+    <p>Fixed, Fluid, Adaptive, and Responsive Approaches</p>
+  </header>
+
+  <!-- ================== FIXED LAYOUT ================== -->
+  <section>
+    <h2>Fixed Layout</h2>
+    <div class="fixed-layout">
+      <p>
+        A fixed layout maintains a constant width, usually defined in pixels, regardless of screen size. 
+        This approach offers consistent visual design but requires horizontal scrolling on smaller devices. 
+        It is ideal for websites with controlled environments, such as print layouts or corporate dashboards.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================== FLUID LAYOUT ================== -->
+  <section>
+    <h2>Fluid Layout</h2>
+    <div class="fluid-layout">
+      <p>
+        A fluid layout uses percentage-based widths, allowing the design to expand or contract with the browser window. 
+        This improves flexibility across screen sizes and is well-suited for content-heavy blogs or educational websites. 
+        However, extreme resizing may distort elements or reduce readability.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================== ADAPTIVE LAYOUT ================== -->
+  <section>
+    <h2>Adaptive Layout</h2>
+    <div class="adaptive-layout">
+      <p>
+        The adaptive approach uses predefined breakpoints to adjust the layout for specific screen widths (e.g., 1200px, 768px, 480px). 
+        Each breakpoint applies a distinct layout suited for devices like desktops, tablets, and phones. 
+        Adaptive design balances consistency and flexibility but may require maintaining multiple layouts.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================== RESPONSIVE LAYOUT ================== -->
+  <section>
+    <h2>Responsive Layout</h2>
+    <div class="responsive-grid">
+      <div>Desktop View (3 Columns)</div>
+      <div>Tablet View (2 Columns)</div>
+      <div>Mobile View (1 Column)</div>
+    </div>
+    <p>
+      Responsive design combines fluid grids and flexible images to adapt seamlessly to any screen size. 
+      By using CSS Grid and breakpoints, this layout ensures optimal usability across devices, enhancing user experience. 
+      It is the most widely adopted approach for modern, mobile-first web development.
+    </p>
+  </section>
+
+  <!-- ================== FOOTER ================== -->
+  <footer>
+    <p>&copy; 2025 Layout Design Showcase | Created by [Your Name]</p>
+  </footer>
+</body>
+</html>
