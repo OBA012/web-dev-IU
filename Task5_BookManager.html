@@ -1,0 +1,245 @@
+<!-- 
+  File Name: Task5_BookManager.html
+  Author: Omojevwe  Emmanuel
+  Course: Advanced Workbook - IU International University of Applied Sciences
+  Task: 5
+  Description: A simple web application for managing a list of books using JSON data.
+  Features:
+  - Display books in an HTML table
+  - Update existing book details
+  - Remove a book from the list
+  - Input validation for book details
+-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Book Manager | JSON Data App</title>
+  
+  <!-- ============ BASIC STYLING ============ -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f6fa;
+      color: #2f3640;
+      margin: 0;
+      padding: 20px;
+    }
+
+    header {
+      text-align: center;
+      background-color: #273c75;
+      color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      border: 1px solid #dcdde1;
+      padding: 10px;
+      text-align: left;
+    }
+
+    th {
+      background-color: #40739e;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f1f2f6;
+    }
+
+    form {
+      background: #dcdde1;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 90%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      background-color: #44bd32;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background-color: #009432;
+    }
+
+    .error {
+      color: #e84118;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ================= HEADER ================= -->
+  <header>
+    <h1>📚 Book Manager</h1>
+    <p>Manage your book collection easily using JSON data</p>
+  </header>
+
+  <!-- ================= BOOK TABLE ================= -->
+  <section>
+    <h2>Book List</h2>
+    <table id="bookTable">
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Year</th>
+          <th>Genre</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Data dynamically inserted here -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= UPDATE BOOK FORM ================= -->
+  <section>
+    <h2>Update Book Details</h2>
+    <form id="updateForm">
+      <label>Title (to update):</label><br>
+      <input type="text" id="updateTitle" placeholder="Enter book title to update"><br>
+
+      <label>New Author:</label><br>
+      <input type="text" id="updateAuthor" placeholder="Enter new author name"><br>
+
+      <label>New Year:</label><br>
+      <input type="number" id="updateYear" placeholder="Enter publication year"><br>
+
+      <label>New Genre:</label><br>
+      <input type="text" id="updateGenre" placeholder="Enter new genre"><br>
+
+      <button type="button" onclick="updateBook()">Update Book</button>
+      <p id="updateError" class="error"></p>
+    </form>
+  </section>
+
+  <!-- ================= REMOVE BOOK FORM ================= -->
+  <section>
+    <h2>Remove a Book</h2>
+    <form id="removeForm">
+      <label>Title to Remove:</label><br>
+      <input type="text" id="removeTitle" placeholder="Enter title of book to remove"><br>
+      <button type="button" onclick="removeBook()">Remove Book</button>
+      <p id="removeError" class="error"></p>
+    </form>
+  </section>
+
+  <!-- ================= JAVASCRIPT FUNCTIONALITY ================= -->
+  <script>
+    // ---------- JSON Data Structure ----------
+    let books = [
+      { "title": "Python Crash Course", "author": "Eric Matthes", "year": 2019, "genre": "Programming" },
+      { "title": "Eloquent JavaScript", "author": "Marijn Haverbeke", "year": 2018, "genre": "Web Development" },
+      { "title": "Artificial Intelligence Basics", "author": "Tom Taulli", "year": 2020, "genre": "AI & ML" }
+    ];
+
+    // ---------- Display JSON Data in Table ----------
+    function displayBooks() {
+      const tableBody = document.querySelector("#bookTable tbody");
+      tableBody.innerHTML = ""; // Clear existing table rows
+
+      books.forEach(book => {
+        const row = `
+          <tr>
+            <td>${book.title}</td>
+            <td>${book.author}</td>
+            <td>${book.year}</td>
+            <td>${book.genre}</td>
+          </tr>
+        `;
+        tableBody.insertAdjacentHTML("beforeend", row);
+      });
+    }
+
+    // ---------- Validate Form Inputs ----------
+    function validateInputs(title, author, year, genre) {
+      if (!title || !author || !year || !genre) {
+        return "All fields are required!";
+      }
+      if (isNaN(year) || year < 0) {
+        return "Year must be a valid positive number!";
+      }
+      return null;
+    }
+
+    // ---------- Update Book Function ----------
+    function updateBook() {
+      const title = document.getElementById("updateTitle").value.trim();
+      const author = document.getElementById("updateAuthor").value.trim();
+      const year = document.getElementById("updateYear").value.trim();
+      const genre = document.getElementById("updateGenre").value.trim();
+      const errorField = document.getElementById("updateError");
+
+      const error = validateInputs(title, author, year, genre);
+      if (error) {
+        errorField.textContent = error;
+        return;
+      }
+
+      const book = books.find(b => b.title.toLowerCase() === title.toLowerCase());
+      if (book) {
+        book.author = author;
+        book.year = parseInt(year);
+        book.genre = genre;
+        errorField.textContent = "";
+        alert(`✅ Book "${title}" updated successfully!`);
+      } else {
+        errorField.textContent = `Book titled "${title}" not found.`;
+      }
+
+      displayBooks();
+    }
+
+    // ---------- Remove Book Function ----------
+    function removeBook() {
+      const title = document.getElementById("removeTitle").value.trim();
+      const errorField = document.getElementById("removeError");
+
+      if (!title) {
+        errorField.textContent = "Please enter a title to remove.";
+        return;
+      }
+
+      const index = books.findIndex(b => b.title.toLowerCase() === title.toLowerCase());
+      if (index !== -1) {
+        books.splice(index, 1);
+        errorField.textContent = "";
+        alert(`🗑️ Book "${title}" removed successfully!`);
+      } else {
+        errorField.textContent = `Book titled "${title}" not found.`;
+      }
+
+      displayBooks();
+    }
+
+    // Initialize the table with data on page load
+    window.onload = displayBooks;
+  </script>
+</body>
+</html>
